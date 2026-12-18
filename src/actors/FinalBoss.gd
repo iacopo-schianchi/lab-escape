@@ -1,19 +1,10 @@
 extends KinematicBody2D
 
-onready var arm1 = $Arm1
-onready var arm2 = $Arm2
-onready var arm3 = $Arm3
-onready var arm4 = $Arm4
+onready var arms = [$Arm1, $Arm2, $Arm3, $Arm4]
 
-onready var arm1Collision = $Arm1Collision
-onready var arm2Collision = $Arm2Collision
-onready var arm3Collision = $Arm3Collision
-onready var arm4Collision = $Arm4Collision 
+onready var armCollisions = [$Arm1Collision, $Arm2Collision, $Arm3Collision, $Arm4Collision]
 
-onready var arm1LimbCollision = $Arm1LimbCollision
-onready var arm2LimbCollision = $Arm2LimbCollision
-onready var arm3LimbCollision = $Arm3LimbCollision
-onready var arm4LimbCollision = $Arm4LimbCollision
+onready var armLimbCollisions = [$Arm1LimbCollision, $Arm2LimbCollision, $Arm3LimbCollision, $Arm4LimbCollision]
 
 onready var animationPlayer = $AnimationPlayer
 
@@ -31,15 +22,10 @@ var still_time = 4
 var moving_time = 8
 var is_moving = state == "moving"
 
-var arm1_health = 100
-var arm2_health = 100
-var arm3_health = 100
-var arm4_health = 100
+var arm_healths = [100, 100, 100, 100]
 
-var arm1_destroyed = false
-var arm2_destroyed = false
-var arm3_destroyed = false
-var arm4_destroyed = false
+var arms_destroyed = [false, false, false, false]
+
 
 # Default
 
@@ -95,38 +81,16 @@ func change_state():
 
 func damage(amount, arm):
 	Common.emit_signal("enemy_hit")
-	if arm == "1":
-		arm1_health -= amount
-	elif arm == "2":
-		arm2_health -= amount
-	elif arm == "3":
-		arm3_health -= amount
-	elif arm == "4":
-		arm4_health -= amount
-	if arm1_health <= 0 and not arm1_destroyed:
-		arm1_destroyed = true
+	var idx = arm - 1
+	arm_healths[idx] -= amount
+	
+	if arm_healths[idx] <= 0 and not arms_destroyed[idx]:
+		arms_destroyed[idx] = true
 		remaining_arms -= 1
-		arm1LimbCollision.queue_free()
-		arm1Collision.queue_free()
-		arm1.queue_free()
-	elif arm2_health <= 0 and not arm2_destroyed:
-		arm2_destroyed = true
-		remaining_arms -= 1
-		arm2LimbCollision.queue_free()
-		arm2Collision.queue_free()
-		arm2.queue_free()
-	elif arm3_health <= 0 and not arm3_destroyed:
-		arm3_destroyed = true
-		remaining_arms -= 1
-		arm3LimbCollision.queue_free()
-		arm3Collision.queue_free()
-		arm3.queue_free()
-	elif arm4_health <= 0 and not arm4_destroyed:
-		arm4_destroyed = true
-		remaining_arms -= 1
-		arm4LimbCollision.queue_free()
-		arm4Collision.queue_free()
-		arm4.queue_free()
+		armLimbCollisions[idx].queue_free()
+		armCollisions[idx].queue_free()
+		arms[idx].queue_free()
+	
 	if remaining_arms <= 0:
 		die()
 
@@ -145,25 +109,25 @@ func die():
 func _on_Arm1Area_area_entered(area):
 	if not is_moving:
 		if area.name == "LaserEnd":
-			damage(Common.laser_damage, "1")
+			damage(Common.laser_damage, 1)
 		elif area.name == "Sword":
-			damage(Common.sword_damage, "1")
+			damage(Common.sword_damage, 1)
 
 
 func _on_Arm2Area_area_entered(area):
 	if not is_moving:
 		if area.name == "LaserEnd":
-			damage(Common.laser_damage, "2")
+			damage(Common.laser_damage, 2)
 		elif area.name == "Sword":
-			damage(Common.sword_damage, "2")
+			damage(Common.sword_damage, 2)
 
 
 func _on_Arm3Area_area_entered(area):
 	if not is_moving:
 		if area.name == "LaserEnd":
-			damage(Common.laser_damage, "3")
+			damage(Common.laser_damage, 3)
 		elif area.name == "Sword":
-			damage(Common.sword_damage, "3")
+			damage(Common.sword_damage, 3)
 
 
 func _on_Arm4Area_area_entered(area):

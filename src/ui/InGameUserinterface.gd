@@ -9,8 +9,8 @@ const TIMER_MESSAGE = "Timer Ended!"
 
 
 var timer_ended = false
-var clicked_cursor = preload("res://ClickedDefaultMouseCursor.png")
-var unclicked_cursor = preload("res://UnclickedDefaultMouseCursor.png")
+var clicked_cursor = preload("res://src/assets/ClickedDefaultMouseCursor.png")
+var unclicked_cursor = preload("res://src/assets/UnclickedDefaultMouseCursor.png")
 
 
 func _ready() -> void:

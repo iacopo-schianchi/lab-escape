@@ -1,8 +1,8 @@
 extends KinematicBody2D
 
 onready var companion_position = $CompanionTargetPosition
-onready var loaded_texture = preload("res://Robot Animation.png")
-onready var unloaded_texture = preload("res://Not Loaded Robot Animation.png")
+onready var loaded_texture = preload("res://src/assets/Robot Animation.png")
+onready var unloaded_texture = preload("res://src/assets/Not Loaded Robot Animation.png")
 onready var playerSprite = $PlayerSprite
 onready var playerAnimationPlayer = $PlayerAnimationPlayer
 onready var cameraAnimationPlayer = $CameraAnimationPlayer
@@ -23,7 +23,7 @@ var elevator_speed = 300
 var liquid_entered = false
 var liquid_speed = 30
 var can_become_invisible = true
-var target_cursor = preload("res://TargetMouseCursor - 3.png")
+var target_cursor = preload("res://src/assets/TargetMouseCursor - 3.png")
 var boss1_eye_entered = false
 var can_move = true
 var can_swing = true

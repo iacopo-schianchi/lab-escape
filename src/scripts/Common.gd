@@ -45,7 +45,7 @@ var ai_message : String
 var player_position = Vector2()
 var player_score = 0
 var end_position = Vector2()
-var unclicked_cursor = preload("res://UnclickedDefaultMouseCursor.png")
+var unclicked_cursor = preload("res://src/assets/UnclickedDefaultMouseCursor.png")
 var current_level = "res://src/levels/TutorialLevel.tscn"
 var start_score : int
 var start_health : int
