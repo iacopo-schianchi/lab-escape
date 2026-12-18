@@ -1,9 +1,9 @@
 [gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://src/ui/AITalk.gd" type="Script" id=1]
-[ext_resource path="res://Lab Escape -  AI Face.png" type="Texture" id=2]
-[ext_resource path="res://FullAISound.mp3" type="AudioStream" id=7]
-[ext_resource path="res://PixelAiTheme.tres" type="Theme" id=8]
+[ext_resource path="res://src/assets/Lab Escape -  AI Face.png" type="Texture" id=2]
+[ext_resource path="res://src/assets/FullAISound.mp3" type="AudioStream" id=7]
+[ext_resource path="res://src/assets/PixelAiTheme.tres" type="Theme" id=8]
 
 [sub_resource type="StyleBoxFlat" id=1]
 bg_color = Color( 0.156863, 0.156863, 0.156863, 0.545098 )

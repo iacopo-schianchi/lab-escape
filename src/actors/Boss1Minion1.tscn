@@ -1,10 +1,10 @@
 [gd_scene load_steps=16 format=2]
 
 [ext_resource path="res://src/actors/MinionLaser.gd" type="Script" id=1]
-[ext_resource path="res://Boss1Minion.gd" type="Script" id=2]
-[ext_resource path="res://Boss 1 Minion.png" type="Texture" id=3]
-[ext_resource path="res://Beam2.svg" type="Texture" id=4]
-[ext_resource path="res://LaserParticles.svg" type="Texture" id=5]
+[ext_resource path="res://src/scripts/Boss1Minion.gd" type="Script" id=2]
+[ext_resource path="res://src/assets/Boss 1 Minion.png" type="Texture" id=3]
+[ext_resource path="res://src/assets/Beam2.svg" type="Texture" id=4]
+[ext_resource path="res://src/assets/LaserParticles.svg" type="Texture" id=5]
 
 [sub_resource type="CapsuleShape2D" id=1]
 height = 14.7446

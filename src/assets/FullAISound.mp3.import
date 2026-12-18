@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/FullAISound.mp3-5f08106fa6c08c9d7884f121404a7054.mp3str"
+
+[deps]
+
+source_file="res://src/assets/FullAISound.mp3"
+dest_files=[ "res://.import/FullAISound.mp3-5f08106fa6c08c9d7884f121404a7054.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

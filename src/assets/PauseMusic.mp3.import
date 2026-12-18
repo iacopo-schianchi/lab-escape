@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/PauseMusic.mp3-420886b13f83ee3381b6464a36744c25.mp3str"
+
+[deps]
+
+source_file="res://src/assets/PauseMusic.mp3"
+dest_files=[ "res://.import/PauseMusic.mp3-420886b13f83ee3381b6464a36744c25.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

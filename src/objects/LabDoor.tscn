@@ -1,10 +1,10 @@
 [gd_scene load_steps=9 format=2]
 
-[ext_resource path="res://Lab Door - Top.png" type="Texture" id=1]
-[ext_resource path="res://Lab Door - Bottom.png" type="Texture" id=2]
+[ext_resource path="res://src/assets/Lab Door - Top.png" type="Texture" id=1]
+[ext_resource path="res://src/assets/Lab Door - Bottom.png" type="Texture" id=2]
 [ext_resource path="res://src/objects/LabDoor.gd" type="Script" id=3]
 [ext_resource path="res://src/objects/EndDetector.tscn" type="PackedScene" id=4]
-[ext_resource path="res://mixkit-sci-fi-futuristic-door-open-2527.wav" type="AudioStream" id=5]
+[ext_resource path="res://src/assets/mixkit-sci-fi-futuristic-door-open-2527.wav" type="AudioStream" id=5]
 
 [sub_resource type="Animation" id=1]
 resource_name = "Opening"

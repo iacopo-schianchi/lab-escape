@@ -12,7 +12,7 @@
 [ext_resource path="res://Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/Individual_PNGs/Level_Tileset/tile005.png" type="Texture" id=10]
 [ext_resource path="res://Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/Individual_PNGs/Level_Tileset/tile003.png" type="Texture" id=11]
 [ext_resource path="res://Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/Individual_PNGs/Level_Tileset/tile030.png" type="Texture" id=12]
-[ext_resource path="res://Thing.svg" type="Texture" id=13]
+[ext_resource path="res://src/assets/Thing.svg" type="Texture" id=13]
 [ext_resource path="res://Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/Individual_PNGs/Level_Tileset/tile007.png" type="Texture" id=14]
 [ext_resource path="res://Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/Individual_PNGs/Level_Tileset/tile004.png" type="Texture" id=15]
 [ext_resource path="res://Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/Individual_PNGs/Level_Tileset/tile033.png" type="Texture" id=16]
@@ -50,7 +50,7 @@
 [ext_resource path="res://Foozle_2DT0001_Science_Fiction_Labs_Tileset/decor_1.png" type="Texture" id=48]
 [ext_resource path="res://Foozle_2DT0001_Science_Fiction_Labs_Tileset/Decor/Individual_PNGs/decor_2.png" type="Texture" id=49]
 [ext_resource path="res://src/objects/Alarms.tscn" type="PackedScene" id=50]
-[ext_resource path="res://Background.png" type="Texture" id=51]
+[ext_resource path="res://src/assets/Background.png" type="Texture" id=51]
 
 [sub_resource type="TileSet" id=1]
 0/name = "tile036.png 0"

@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/emergency-alarm-with-reverb-29431.mp3-575d1400a07a4f5314ffa2e0275081f1.mp3str"
+
+[deps]
+
+source_file="res://src/assets/emergency-alarm-with-reverb-29431.mp3"
+dest_files=[ "res://.import/emergency-alarm-with-reverb-29431.mp3-575d1400a07a4f5314ffa2e0275081f1.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

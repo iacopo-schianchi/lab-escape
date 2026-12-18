@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/coin-pickup-98269.mp3-054cd2163e9590df71c955d6a08748b5.mp3str"
+
+[deps]
+
+source_file="res://src/assets/coin-pickup-98269.mp3"
+dest_files=[ "res://.import/coin-pickup-98269.mp3-054cd2163e9590df71c955d6a08748b5.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

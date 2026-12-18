@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Sector-Off-Limits_Looping.mp3-690e8ddb20cfd1dfc2e004193b09ac51.mp3str"
+
+[deps]
+
+source_file="res://src/assets/Sector-Off-Limits_Looping.mp3"
+dest_files=[ "res://.import/Sector-Off-Limits_Looping.mp3-690e8ddb20cfd1dfc2e004193b09ac51.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

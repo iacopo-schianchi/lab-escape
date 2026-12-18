@@ -1,9 +1,9 @@
 [gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://src/ui/buttons/InvisibilityAbilityUpgrade.gd" type="Script" id=1]
-[ext_resource path="res://montserrat_extrabold copy.otf" type="DynamicFontData" id=2]
-[ext_resource path="res://ui_sci-fi-sound-36061.wav" type="AudioStream" id=3]
-[ext_resource path="res://Error UI Sound.wav" type="AudioStream" id=4]
+[ext_resource path="res://src/assets/montserrat_extrabold copy.otf" type="DynamicFontData" id=2]
+[ext_resource path="res://src/assets/ui_sci-fi-sound-36061.wav" type="AudioStream" id=3]
+[ext_resource path="res://src/assets/Error UI Sound.wav" type="AudioStream" id=4]
 
 [sub_resource type="StyleBoxFlat" id=1]
 bg_color = Color( 0.411765, 0.411765, 0.411765, 1 )

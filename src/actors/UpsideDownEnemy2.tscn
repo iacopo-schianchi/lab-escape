@@ -1,9 +1,9 @@
 [gd_scene load_steps=14 format=2]
 
 [ext_resource path="res://src/actors/Enemy2Laser.gd" type="Script" id=1]
-[ext_resource path="res://Beam2.svg" type="Texture" id=2]
-[ext_resource path="res://LaserParticles.svg" type="Texture" id=3]
-[ext_resource path="res://Lab Escape - Enemy 2.png" type="Texture" id=4]
+[ext_resource path="res://src/assets/Beam2.svg" type="Texture" id=2]
+[ext_resource path="res://src/assets/LaserParticles.svg" type="Texture" id=3]
+[ext_resource path="res://src/assets/Lab Escape - Enemy 2.png" type="Texture" id=4]
 [ext_resource path="res://src/actors/Enemy2Down.gd" type="Script" id=5]
 
 [sub_resource type="StyleBoxFlat" id=1]
