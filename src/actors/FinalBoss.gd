@@ -51,7 +51,10 @@ func _physics_process(delta):
 
 
 func _process(delta):
-	Common.boss_health = remaining_arms * 100
+	var total_health = 0
+	for arm in arm_healths:
+		total_health += arm
+	Common.boss_health = total_health
 	Common.boss_position = self.global_position
 
 # Custom
@@ -133,6 +136,6 @@ func _on_Arm3Area_area_entered(area):
 func _on_Arm4Area_area_entered(area):
 	if not is_moving:
 		if area.name == "LaserEnd":
-			damage(Common.laser_damage, "4")
+			damage(Common.laser_damage, 4)
 		elif area.name == "Sword":
-			damage(Common.sword_damage, "4")
+			damage(Common.sword_damage, 4)
