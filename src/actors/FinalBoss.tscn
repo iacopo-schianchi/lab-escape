@@ -1,0 +1,413 @@
+[gd_scene load_steps=20 format=2]
+
+[ext_resource path="res://Final Boss - Lab Escape.png" type="Texture" id=1]
+[ext_resource path="res://src/actors/FinalBoss.gd" type="Script" id=2]
+[ext_resource path="res://src/actors/FinalBossLaser.gd" type="Script" id=3]
+[ext_resource path="res://LaserParticles.svg" type="Texture" id=4]
+[ext_resource path="res://Beam2.svg" type="Texture" id=5]
+
+[sub_resource type="RectangleShape2D" id=13]
+extents = Vector2( 16, 52 )
+
+[sub_resource type="CircleShape2D" id=1]
+radius = 28.0
+
+[sub_resource type="CircleShape2D" id=2]
+radius = 32.0
+
+[sub_resource type="RectangleShape2D" id=14]
+extents = Vector2( 20, 52 )
+
+[sub_resource type="CanvasItemMaterial" id=8]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id=9]
+blend_mode = 1
+
+[sub_resource type="Gradient" id=10]
+colors = PoolColorArray( 1, 1, 1, 1, 1, 0, 0, 0 )
+
+[sub_resource type="GradientTexture" id=7]
+gradient = SubResource( 10 )
+
+[sub_resource type="ParticlesMaterial" id=11]
+flag_disable_z = true
+spread = 180.0
+gravity = Vector3( 0, 0, 0 )
+initial_velocity = 150.0
+orbit_velocity = 0.0
+orbit_velocity_random = 0.0
+color_ramp = SubResource( 7 )
+
+[sub_resource type="CircleShape2D" id=12]
+radius = 2.18689
+
+[sub_resource type="Animation" id=15]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0.0 ]
+}
+
+[sub_resource type="Animation" id=16]
+resource_name = "Rotating"
+length = 0.25
+loop = true
+step = 0.05
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.25 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0.0, 360.0 ]
+}
+
+[sub_resource type="CircleShape2D" id=17]
+radius = 200.0
+
+[sub_resource type="CircleShape2D" id=18]
+radius = 204.0
+
+[node name="FinalBoss" type="KinematicBody2D"]
+collision_layer = 256
+collision_mask = 73
+script = ExtResource( 2 )
+__meta__ = {
+"_edit_horizontal_guides_": [ 148.0 ]
+}
+
+[node name="BaseCollision" type="CollisionPolygon2D" parent="."]
+polygon = PoolVector2Array( 16, -44, 24, -40, 40, -24, 44, -16, 44, 16, 40, 24, 24, 40, 16, 44, -16, 44, -24, 40, -40, 24, -44, 16, -44, -16, -40, -24, -24, -40, -16, -44 )
+
+[node name="BaseArea" type="Area2D" parent="." groups=["final_boss_area"]]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="BaseArea"]
+polygon = PoolVector2Array( -16, -48, 16, -48, 24, -44, 44, -24, 48, -16, 48, 16, 44, 24, 24, 44, 16, 48, -16, 48, -24, 44, -44, 24, -48, 16, -48, -16, -44, -24, -24, -44 )
+
+[node name="BossBase" type="Sprite" parent="."]
+scale = Vector2( 4, 4 )
+texture = ExtResource( 1 )
+hframes = 2
+vframes = 3
+
+[node name="Arm1LimbCollision" type="CollisionShape2D" parent="."]
+position = Vector2( 0, -96 )
+shape = SubResource( 13 )
+
+[node name="Arm1Collision" type="CollisionShape2D" parent="."]
+position = Vector2( 0, -168 )
+shape = SubResource( 1 )
+
+[node name="Arm2LimbCollision" type="CollisionShape2D" parent="."]
+position = Vector2( -96, 0 )
+rotation = 1.5708
+shape = SubResource( 13 )
+
+[node name="Arm2Collision" type="CollisionShape2D" parent="."]
+position = Vector2( -168, 0 )
+shape = SubResource( 1 )
+
+[node name="Arm3LimbCollision" type="CollisionShape2D" parent="."]
+position = Vector2( 0, 96 )
+shape = SubResource( 13 )
+
+[node name="Arm3Collision" type="CollisionShape2D" parent="."]
+position = Vector2( 0, 168 )
+shape = SubResource( 1 )
+
+[node name="Arm4LimbCollision" type="CollisionShape2D" parent="."]
+position = Vector2( 92, 0 )
+rotation = 1.5708
+shape = SubResource( 13 )
+
+[node name="Arm4Collision" type="CollisionShape2D" parent="."]
+position = Vector2( 168, 0 )
+shape = SubResource( 1 )
+
+[node name="Arm1" type="Node2D" parent="."]
+
+[node name="Arm1Area" type="Area2D" parent="Arm1" groups=["final_boss_area"]]
+position = Vector2( 172, -168 )
+collision_layer = 4
+collision_mask = 9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arm1/Arm1Area"]
+position = Vector2( -172, 0 )
+shape = SubResource( 2 )
+
+[node name="BossArm1" type="Sprite" parent="Arm1"]
+scale = Vector2( 4, 4 )
+texture = ExtResource( 1 )
+hframes = 2
+vframes = 3
+frame = 1
+
+[node name="Arm1LimbArea" type="Area2D" parent="Arm1" groups=["final_boss_area"]]
+position = Vector2( 0, -192 )
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="Arm1/Arm1LimbArea"]
+position = Vector2( 0, 96 )
+shape = SubResource( 14 )
+
+[node name="FinalBossLaser" type="Node2D" parent="Arm1"]
+position = Vector2( 0, -168 )
+script = ExtResource( 3 )
+
+[node name="Begin" type="Position2D" parent="Arm1/FinalBossLaser"]
+
+[node name="Beam" type="Sprite" parent="Arm1/FinalBossLaser"]
+material = SubResource( 8 )
+scale = Vector2( 1, 0.3 )
+texture = ExtResource( 5 )
+centered = false
+offset = Vector2( 0, -2.1 )
+region_enabled = true
+region_rect = Rect2( 0, 0, 100, 4.2 )
+
+[node name="End" type="Position2D" parent="Arm1/FinalBossLaser"]
+position = Vector2( 100, 0 )
+
+[node name="Particles2D" type="Particles2D" parent="Arm1/FinalBossLaser/End"]
+material = SubResource( 9 )
+scale = Vector2( 0.3, 0.3 )
+lifetime = 0.25
+preprocess = 0.25
+process_material = SubResource( 11 )
+texture = ExtResource( 4 )
+
+[node name="FinalBossLaserEnd" type="Area2D" parent="Arm1/FinalBossLaser/End"]
+collision_layer = 8
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arm1/FinalBossLaser/End/FinalBossLaserEnd"]
+shape = SubResource( 12 )
+
+[node name="RayCast2D" type="RayCast2D" parent="Arm1/FinalBossLaser"]
+enabled = true
+cast_to = Vector2( 100, 0 )
+collision_mask = 27
+
+[node name="Arm2" type="Node2D" parent="."]
+
+[node name="Arm2Area" type="Area2D" parent="Arm2" groups=["final_boss_area"]]
+position = Vector2( 4, 0 )
+collision_layer = 4
+collision_mask = 9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arm2/Arm2Area"]
+position = Vector2( -172, 0 )
+shape = SubResource( 2 )
+
+[node name="BossArm2" type="Sprite" parent="Arm2"]
+scale = Vector2( 4, 4 )
+texture = ExtResource( 1 )
+hframes = 2
+vframes = 3
+frame = 2
+
+[node name="FinalBossLaser2" type="Node2D" parent="Arm2"]
+position = Vector2( -168, 0 )
+script = ExtResource( 3 )
+offset = 2
+
+[node name="Begin" type="Position2D" parent="Arm2/FinalBossLaser2"]
+
+[node name="Beam" type="Sprite" parent="Arm2/FinalBossLaser2"]
+material = SubResource( 8 )
+scale = Vector2( 1, 0.3 )
+texture = ExtResource( 5 )
+centered = false
+offset = Vector2( 0, -2.1 )
+region_enabled = true
+region_rect = Rect2( 0, 0, 100, 4.2 )
+
+[node name="End" type="Position2D" parent="Arm2/FinalBossLaser2"]
+position = Vector2( 100, 0 )
+
+[node name="Particles2D" type="Particles2D" parent="Arm2/FinalBossLaser2/End"]
+material = SubResource( 9 )
+scale = Vector2( 0.3, 0.3 )
+lifetime = 0.25
+preprocess = 0.25
+process_material = SubResource( 11 )
+texture = ExtResource( 4 )
+
+[node name="FinalBossLaserEnd" type="Area2D" parent="Arm2/FinalBossLaser2/End"]
+collision_layer = 8
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arm2/FinalBossLaser2/End/FinalBossLaserEnd"]
+shape = SubResource( 12 )
+
+[node name="RayCast2D" type="RayCast2D" parent="Arm2/FinalBossLaser2"]
+enabled = true
+cast_to = Vector2( 100, 0 )
+collision_mask = 27
+
+[node name="Arm2LimbArea" type="Area2D" parent="Arm2" groups=["final_boss_area"]]
+rotation = 1.5708
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="Arm2/Arm2LimbArea"]
+position = Vector2( 0, 96 )
+shape = SubResource( 14 )
+
+[node name="Arm3" type="Node2D" parent="."]
+
+[node name="Arm3Area" type="Area2D" parent="Arm3" groups=["final_boss_arm"]]
+position = Vector2( 172, 168 )
+collision_layer = 4
+collision_mask = 9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arm3/Arm3Area"]
+position = Vector2( -172, 0 )
+shape = SubResource( 2 )
+
+[node name="BossArm3" type="Sprite" parent="Arm3"]
+scale = Vector2( 4, 4 )
+texture = ExtResource( 1 )
+hframes = 2
+vframes = 3
+frame = 3
+
+[node name="FinalBossLaser3" type="Node2D" parent="Arm3"]
+position = Vector2( 0, 168 )
+script = ExtResource( 3 )
+offset = 4
+
+[node name="Begin" type="Position2D" parent="Arm3/FinalBossLaser3"]
+
+[node name="Beam" type="Sprite" parent="Arm3/FinalBossLaser3"]
+material = SubResource( 8 )
+scale = Vector2( 1, 0.3 )
+texture = ExtResource( 5 )
+centered = false
+offset = Vector2( 0, -2.1 )
+region_enabled = true
+region_rect = Rect2( 0, 0, 100, 4.2 )
+
+[node name="End" type="Position2D" parent="Arm3/FinalBossLaser3"]
+position = Vector2( 100, 0 )
+
+[node name="Particles2D" type="Particles2D" parent="Arm3/FinalBossLaser3/End"]
+material = SubResource( 9 )
+scale = Vector2( 0.3, 0.3 )
+lifetime = 0.25
+preprocess = 0.25
+process_material = SubResource( 11 )
+texture = ExtResource( 4 )
+
+[node name="FinalBossLaserEnd" type="Area2D" parent="Arm3/FinalBossLaser3/End"]
+collision_layer = 8
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arm3/FinalBossLaser3/End/FinalBossLaserEnd"]
+shape = SubResource( 12 )
+
+[node name="RayCast2D" type="RayCast2D" parent="Arm3/FinalBossLaser3"]
+enabled = true
+cast_to = Vector2( 100, 0 )
+collision_mask = 27
+
+[node name="Arm3LimbArea" type="Area2D" parent="Arm3" groups=["final_boss_area"]]
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="Arm3/Arm3LimbArea"]
+position = Vector2( 0, 96 )
+shape = SubResource( 14 )
+
+[node name="Arm4" type="Node2D" parent="."]
+
+[node name="Arm4Area" type="Area2D" parent="Arm4" groups=["final_boss_area"]]
+position = Vector2( 340, 0 )
+collision_layer = 4
+collision_mask = 9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arm4/Arm4Area"]
+position = Vector2( -172, 0 )
+shape = SubResource( 2 )
+
+[node name="BossArm4" type="Sprite" parent="Arm4"]
+scale = Vector2( 4, 4 )
+texture = ExtResource( 1 )
+hframes = 2
+vframes = 3
+frame = 4
+
+[node name="FinalBossLaser4" type="Node2D" parent="Arm4"]
+position = Vector2( 168, 0 )
+script = ExtResource( 3 )
+offset = 6
+
+[node name="Begin" type="Position2D" parent="Arm4/FinalBossLaser4"]
+
+[node name="Beam" type="Sprite" parent="Arm4/FinalBossLaser4"]
+material = SubResource( 8 )
+scale = Vector2( 1, 0.3 )
+texture = ExtResource( 5 )
+centered = false
+offset = Vector2( 0, -2.1 )
+region_enabled = true
+region_rect = Rect2( 0, 0, 100, 4.2 )
+
+[node name="End" type="Position2D" parent="Arm4/FinalBossLaser4"]
+position = Vector2( 100, 0 )
+
+[node name="Particles2D" type="Particles2D" parent="Arm4/FinalBossLaser4/End"]
+material = SubResource( 9 )
+scale = Vector2( 0.3, 0.3 )
+lifetime = 0.25
+preprocess = 0.25
+process_material = SubResource( 11 )
+texture = ExtResource( 4 )
+
+[node name="FinalBossLaserEnd" type="Area2D" parent="Arm4/FinalBossLaser4/End"]
+collision_layer = 8
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arm4/FinalBossLaser4/End/FinalBossLaserEnd"]
+shape = SubResource( 12 )
+
+[node name="RayCast2D" type="RayCast2D" parent="Arm4/FinalBossLaser4"]
+enabled = true
+cast_to = Vector2( 100, 0 )
+collision_mask = 27
+
+[node name="Arm4LimbArea" type="Area2D" parent="Arm4" groups=["final_boss_area"]]
+rotation = -1.5708
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="Arm4/Arm4LimbArea"]
+position = Vector2( 0, 96 )
+shape = SubResource( 14 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/RESET = SubResource( 15 )
+anims/Rotating = SubResource( 16 )
+
+[node name="RotatingCollision" type="CollisionShape2D" parent="."]
+shape = SubResource( 17 )
+disabled = true
+
+[node name="RotatingArea" type="Area2D" parent="." groups=["final_boss_area"]]
+collision_layer = 256
+collision_mask = 65
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RotatingArea"]
+shape = SubResource( 18 )
+disabled = true
+
+[connection signal="area_entered" from="Arm1/Arm1Area" to="." method="_on_Arm1Area_area_entered"]
+[connection signal="area_entered" from="Arm2/Arm2Area" to="." method="_on_Arm2Area_area_entered"]
+[connection signal="area_entered" from="Arm3/Arm3Area" to="." method="_on_Arm3Area_area_entered"]
+[connection signal="area_entered" from="Arm4/Arm4Area" to="." method="_on_Arm4Area_area_entered"]

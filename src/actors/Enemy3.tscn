@@ -1,0 +1,198 @@
+[gd_scene load_steps=18 format=2]
+
+[ext_resource path="res://Lab Escape - Enemy 3.png" type="Texture" id=1]
+[ext_resource path="res://src/actors/Enemy3.gd" type="Script" id=3]
+[ext_resource path="res://Beam2.svg" type="Texture" id=4]
+[ext_resource path="res://LaserParticles.svg" type="Texture" id=5]
+[ext_resource path="res://src/actors/EnemyLaser3.gd" type="Script" id=6]
+
+[sub_resource type="Animation" id=12]
+resource_name = "Move"
+length = 0.4
+loop = true
+step = 0.2
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ 0, 1 ]
+}
+
+[sub_resource type="Animation" id=13]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0 ]
+}
+
+[sub_resource type="StyleBoxFlat" id=2]
+bg_color = Color( 0.0901961, 0.729412, 0, 1 )
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color( 0.8, 0.8, 0.8, 0 )
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id=3]
+bg_color = Color( 0.160784, 0.160784, 0.160784, 1 )
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_detail = 20
+
+[sub_resource type="CanvasItemMaterial" id=4]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id=5]
+blend_mode = 1
+
+[sub_resource type="Gradient" id=6]
+colors = PoolColorArray( 1, 1, 1, 1, 1, 0, 0, 0 )
+
+[sub_resource type="GradientTexture" id=7]
+gradient = SubResource( 6 )
+
+[sub_resource type="ParticlesMaterial" id=8]
+flag_disable_z = true
+spread = 180.0
+gravity = Vector3( 0, 0, 0 )
+initial_velocity = 150.0
+orbit_velocity = 0.0
+orbit_velocity_random = 0.0
+color_ramp = SubResource( 7 )
+
+[sub_resource type="CircleShape2D" id=9]
+radius = 2.18689
+
+[sub_resource type="RectangleShape2D" id=10]
+extents = Vector2( 4.97498, 7.425 )
+
+[sub_resource type="RectangleShape2D" id=11]
+extents = Vector2( 4.97498, 7.425 )
+
+[node name="Enemy3" type="KinematicBody2D"]
+position = Vector2( -0.0115738, -18.1415 )
+collision_layer = 4
+collision_mask = 27
+script = ExtResource( 3 )
+enemy_score = 150
+
+[node name="Sprite" type="Sprite" parent="."]
+position = Vector2( 1.30921, 6.14151 )
+scale = Vector2( 2, 2 )
+texture = ExtResource( 1 )
+vframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "Move"
+anims/Move = SubResource( 12 )
+anims/RESET = SubResource( 13 )
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
+position = Vector2( -18.4597, -80.4334 )
+scale = Vector2( 1.29368, 1.29368 )
+polygon = PoolVector2Array( 7.57554, 66.608, 0.10672, 66.608, 0.0625267, 75.4468, 28.7445, 75.5352, 28.7445, 66.5859, 21.1873, 66.6743, 21.1873, 56.1605, 7.68602, 56.1605 )
+
+[node name="Enemy3" type="Area2D" parent="."]
+position = Vector2( -8.13173, -57.4524 )
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Enemy3"]
+position = Vector2( -2.81319, -26.1071 )
+scale = Vector2( 1.35815, 1.35815 )
+polygon = PoolVector2Array( -6.5666, 74.5011, -6.47821, 65.3971, 0.990602, 65.4633, 1.10109, 55.0556, 15.4421, 55.0777, 15.5084, 65.4633, 22.9551, 65.4854, 23.0877, 74.5674 )
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -12.6288
+margin_top = -15.2991
+margin_right = 12.3712
+margin_bottom = -10.2991
+custom_styles/fg = SubResource( 2 )
+custom_styles/bg = SubResource( 3 )
+max_value = 15.0
+value = 15.0
+percent_visible = false
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="EnemyLaser3" type="Node2D" parent="."]
+position = Vector2( 0.0441971, -1.16396 )
+script = ExtResource( 6 )
+
+[node name="Begin" type="Position2D" parent="EnemyLaser3"]
+
+[node name="Beam" type="Sprite" parent="EnemyLaser3"]
+material = SubResource( 4 )
+scale = Vector2( 1, 0.3 )
+texture = ExtResource( 4 )
+centered = false
+offset = Vector2( 0, -2.1 )
+region_enabled = true
+region_rect = Rect2( 0, 0, 100, 4.2 )
+
+[node name="End" type="Position2D" parent="EnemyLaser3"]
+position = Vector2( 100, 0 )
+
+[node name="Particles2D" type="Particles2D" parent="EnemyLaser3/End"]
+material = SubResource( 5 )
+scale = Vector2( 0.3, 0.3 )
+lifetime = 0.25
+preprocess = 0.25
+process_material = SubResource( 8 )
+texture = ExtResource( 5 )
+
+[node name="Enemy3LaserEnd" type="Area2D" parent="EnemyLaser3/End"]
+collision_layer = 8
+collision_mask = 14
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyLaser3/End/Enemy3LaserEnd"]
+shape = SubResource( 9 )
+
+[node name="RayCast2D" type="RayCast2D" parent="EnemyLaser3"]
+enabled = true
+cast_to = Vector2( 100, 0 )
+collision_mask = 27
+
+[node name="VisibilityEnabler2D" type="VisibilityEnabler2D" parent="."]
+position = Vector2( 0, 3.944 )
+scale = Vector2( 2.02089, 1.39437 )
+
+[node name="RightDetector" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightDetector"]
+position = Vector2( 32.0116, 26.1415 )
+shape = SubResource( 10 )
+
+[node name="LeftDetector" type="Area2D" parent="."]
+position = Vector2( -47.9884, 18.1415 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftDetector"]
+position = Vector2( 16, 8 )
+shape = SubResource( 11 )
+
+[connection signal="area_entered" from="Enemy3" to="." method="_on_Enemy3_area_entered"]
+[connection signal="area_entered" from="EnemyLaser3/End/Enemy3LaserEnd" to="EnemyLaser3" method="_on_Enemy3LaserEnd_area_entered"]
+[connection signal="body_exited" from="RightDetector" to="." method="_on_RightDetector_body_exited"]
+[connection signal="body_exited" from="LeftDetector" to="." method="_on_LeftDetector_body_exited"]

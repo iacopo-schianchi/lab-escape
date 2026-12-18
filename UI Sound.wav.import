@@ -1,0 +1,23 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/UI Sound.wav-3ee8b4e92598d729a4e662f8d183cead.sample"
+
+[deps]
+
+source_file="res://UI Sound.wav"
+dest_files=[ "res://.import/UI Sound.wav-3ee8b4e92598d729a4e662f8d183cead.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/SpaceLaserShot PE1095407-2.mp3-e99614bf3ebe72f26d14f273b8e61b6c.mp3str"
+
+[deps]
+
+source_file="res://SpaceLaserShot PE1095407-2.mp3"
+dest_files=[ "res://.import/SpaceLaserShot PE1095407-2.mp3-e99614bf3ebe72f26d14f273b8e61b6c.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

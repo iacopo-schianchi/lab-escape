@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/QU4E23B-robot-voice-cheesy-gibberish-high-pitched-8.mp3-d637d71a6e9f5eaa975897a49936047a.mp3str"
+
+[deps]
+
+source_file="res://Lab Escape Assets/QU4E23B-robot-voice-cheesy-gibberish-high-pitched-8.mp3"
+dest_files=[ "res://.import/QU4E23B-robot-voice-cheesy-gibberish-high-pitched-8.mp3-d637d71a6e9f5eaa975897a49936047a.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

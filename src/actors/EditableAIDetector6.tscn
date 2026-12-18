@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://src/actors/AIDetector.gd" type="Script" id=1]
+
+[sub_resource type="RectangleShape2D" id=49]
+extents = Vector2( 208, 472 )
+
+[node name="AIDetector6" type="Area2D"]
+position = Vector2( 1512, 1184 )
+script = ExtResource( 1 )
+message = "You are getting better at this..."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( 0, 0.707092 )
+shape = SubResource( 49 )
+
+[connection signal="area_entered" from="." to="." method="_on_AIDetector_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_AIDetector_area_exited"]

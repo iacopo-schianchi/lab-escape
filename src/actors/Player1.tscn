@@ -1,0 +1,746 @@
+[gd_scene load_steps=42 format=2]
+
+[ext_resource path="res://Enemy Hit Sound.wav" type="AudioStream" id=1]
+[ext_resource path="res://src/actors/Player1.gd" type="Script" id=2]
+[ext_resource path="res://src/actors/LaserBeam.gd" type="Script" id=3]
+[ext_resource path="res://Beam.svg" type="Texture" id=4]
+[ext_resource path="res://LaserParticles2.svg" type="Texture" id=5]
+[ext_resource path="res://Robot Animation.png" type="Texture" id=6]
+[ext_resource path="res://TargetedWarning.svg" type="Texture" id=7]
+[ext_resource path="res://src/objects/Light2D.tscn" type="PackedScene" id=8]
+[ext_resource path="res://montserrat_extrabold copy.otf" type="DynamicFontData" id=9]
+[ext_resource path="res://DashParticle.svg" type="Texture" id=10]
+[ext_resource path="res://Lightsaber.png" type="Texture" id=11]
+[ext_resource path="res://teleport-14639.tres" type="AudioStream" id=12]
+[ext_resource path="res://Fourth-Sector.mp3" type="AudioStream" id=13]
+[ext_resource path="res://short-swing.mp3" type="AudioStream" id=14]
+[ext_resource path="res://SpaceLaserShot PE1095407-2.mp3" type="AudioStream" id=15]
+[ext_resource path="res://Sector-Off-Limits_Looping.mp3" type="AudioStream" id=16]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 848.669, 1225.87 )
+
+[sub_resource type="Animation" id=21]
+resource_name = "Idle Front"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ 0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("LaserBeam:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0, -1.984 ) ]
+}
+
+[sub_resource type="Animation" id=22]
+resource_name = "Move Left"
+length = 0.4
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("LaserBeam:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( -3.488, -1.984 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("PlayerSprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ 3, 4 ]
+}
+
+[sub_resource type="Animation" id=23]
+resource_name = "Move Right"
+length = 0.4
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ 5, 6 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("LaserBeam:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 3.48838, -1.98375 ) ]
+}
+
+[sub_resource type="Animation" id=20]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("PlayerSprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("PlayerSprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0 ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("LaserBeam:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 3.48838, -1.98375 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Camera2D:zoom")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0.8, 0.8 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Camera2D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0, 5.7952 ) ]
+}
+
+[sub_resource type="Animation" id=24]
+resource_name = "Stop Left"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ 1, 0 ]
+}
+
+[sub_resource type="Animation" id=25]
+resource_name = "Stop Right"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/path = NodePath("PlayerSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ 2, 0 ]
+}
+
+[sub_resource type="CanvasItemMaterial" id=2]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id=3]
+blend_mode = 1
+
+[sub_resource type="Gradient" id=4]
+colors = PoolColorArray( 1, 1, 1, 1, 1, 0, 0, 0 )
+
+[sub_resource type="GradientTexture" id=5]
+gradient = SubResource( 4 )
+
+[sub_resource type="ParticlesMaterial" id=6]
+flag_disable_z = true
+direction = Vector3( 0, 0, 0 )
+spread = 180.0
+gravity = Vector3( 0, 0, 0 )
+initial_velocity = 150.0
+orbit_velocity = 0.0
+orbit_velocity_random = 0.0
+color_ramp = SubResource( 5 )
+
+[sub_resource type="CircleShape2D" id=7]
+radius = 2.18689
+
+[sub_resource type="DynamicFont" id=8]
+size = 10
+font_data = ExtResource( 9 )
+
+[sub_resource type="Animation" id=9]
+resource_name = "DamageNumber"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/path = NodePath("DamageLabel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.3 ),
+"transitions": PoolRealArray( 1, 1.14105 ),
+"update": 1,
+"values": [ true, false ]
+}
+
+[sub_resource type="RectangleShape2D" id=10]
+extents = Vector2( 13.65, 19.1729 )
+
+[sub_resource type="StyleBoxFlat" id=11]
+bg_color = Color( 0.0901961, 0.729412, 0, 1 )
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color( 0.8, 0.8, 0.8, 0 )
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id=12]
+bg_color = Color( 0.160784, 0.160784, 0.160784, 1 )
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_detail = 20
+
+[sub_resource type="RectangleShape2D" id=13]
+extents = Vector2( 64.9008, 17.913 )
+
+[sub_resource type="Animation" id=17]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ -41.6354 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Sprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0 ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Sprite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 16.5286, -11.7663 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Sword/CollisionPolygon2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ true ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("CollisionPolygon2D:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ true ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ false ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("Sprite:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ false ]
+}
+
+[sub_resource type="Animation" id=18]
+resource_name = "Swing"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ -41.6354, 0.598598, 40.8807 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Sprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ 0, 1, 2 ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Sprite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0, 0 ), Vector2( 0, 0 ), Vector2( 0, 0 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Sword/CollisionPolygon2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.3 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("CollisionPolygon2D:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 0.3 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ false, true ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 0.3 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("Sprite:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0, 0.3 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ true, false ]
+}
+
+[sub_resource type="Animation" id=27]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Camera2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0, 5.7952 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Camera2D:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0.0 ]
+}
+
+[sub_resource type="Animation" id=26]
+resource_name = "ScreenShake"
+length = 0.1
+step = 0.02
+tracks/0/type = "value"
+tracks/0/path = NodePath("Camera2D:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.02, 0.04, 0.06, 0.08, 0.1 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 0,
+"values": [ 0.0, 1.5, -1.0, 1.8, -2.3, 0.0 ]
+}
+
+[sub_resource type="Animation" id=29]
+resource_name = "Invisibility"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 3.4, 3.6, 3.8, 4, 4.2, 4.4, 4.6, 4.8, 5 ),
+"transitions": PoolRealArray( 1e+06, 1e+06, 1e+06, 1e+06, 1e+06, 1e+06, 1e+06, 1e+06, 1e+06, 1e+06 ),
+"update": 0,
+"values": [ Color( 0.0352941, 0.0352941, 0.0352941, 0.164706 ), Color( 1, 1, 1, 1 ), Color( 0.0352941, 0.0352941, 0.0352941, 0.164706 ), Color( 1, 1, 1, 1 ), Color( 0.0352941, 0.0352941, 0.0352941, 0.164706 ), Color( 1, 1, 1, 1 ), Color( 0.0352941, 0.0352941, 0.0352941, 0.164706 ), Color( 1, 1, 1, 1 ), Color( 0.0352941, 0.0352941, 0.0352941, 0.164706 ), Color( 1, 1, 1, 1 ) ]
+}
+
+[sub_resource type="RectangleShape2D" id=30]
+extents = Vector2( 7.33623, 10 )
+
+[node name="Player" type="KinematicBody2D"]
+position = Vector2( 0, -24 )
+collision_mask = 306
+script = ExtResource( 2 )
+__meta__ = {
+"_edit_horizontal_guides_": [ -63.3019 ],
+"_edit_vertical_guides_": [ 140.335 ]
+}
+
+[node name="Targeted" type="Sprite" parent="."]
+visible = false
+position = Vector2( -0.24645, 1.2102 )
+scale = Vector2( 0.239449, 0.239449 )
+texture = ExtResource( 7 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( 0, 5.26318 )
+scale = Vector2( 0.015, 0.015 )
+shape = SubResource( 1 )
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2( 0, 5.7952 )
+rotating = true
+current = true
+zoom = Vector2( 0.8, 0.8 )
+smoothing_enabled = true
+smoothing_speed = 7.0
+
+[node name="PlayerSprite" type="Sprite" parent="."]
+position = Vector2( -0.866196, -0.464783 )
+scale = Vector2( 1.5, 1.5 )
+texture = ExtResource( 6 )
+hframes = 3
+vframes = 3
+
+[node name="PlayerAnimationPlayer" type="AnimationPlayer" parent="."]
+"anims/Idle Front" = SubResource( 21 )
+"anims/Move Left" = SubResource( 22 )
+"anims/Move Right" = SubResource( 23 )
+anims/RESET = SubResource( 20 )
+"anims/Stop Left" = SubResource( 24 )
+"anims/Stop Right" = SubResource( 25 )
+
+[node name="LaserBeam" type="Node2D" parent="."]
+pause_mode = 2
+position = Vector2( 3.48838, -1.98375 )
+script = ExtResource( 3 )
+
+[node name="Begin" type="Position2D" parent="LaserBeam"]
+
+[node name="Beam" type="Sprite" parent="LaserBeam"]
+material = SubResource( 2 )
+scale = Vector2( 1, 0.3 )
+texture = ExtResource( 4 )
+centered = false
+offset = Vector2( 0, -2.1 )
+region_enabled = true
+region_rect = Rect2( 0, 0, 100, 4.2 )
+
+[node name="End" type="Position2D" parent="LaserBeam"]
+position = Vector2( 100, 0 )
+
+[node name="Particles2D" type="Particles2D" parent="LaserBeam/End"]
+material = SubResource( 3 )
+scale = Vector2( 0.3, 0.3 )
+lifetime = 0.25
+preprocess = 0.25
+process_material = SubResource( 6 )
+texture = ExtResource( 5 )
+
+[node name="LaserEnd" type="Area2D" parent="LaserBeam/End"]
+collision_layer = 8
+collision_mask = 270
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LaserBeam/End/LaserEnd"]
+shape = SubResource( 7 )
+
+[node name="DamageLabel" type="Label" parent="LaserBeam/End"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -5.0
+margin_top = -19.75
+margin_right = 5.0
+margin_bottom = -10.75
+custom_fonts/font = SubResource( 8 )
+text = "%s"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="LaserEndAnimation" type="AnimationPlayer" parent="LaserBeam/End"]
+anims/DamageNumber = SubResource( 9 )
+
+[node name="RayCast2D" type="RayCast2D" parent="LaserBeam"]
+enabled = true
+cast_to = Vector2( 100, 0 )
+collision_mask = 286
+
+[node name="LaserSoundEffect" type="AudioStreamPlayer" parent="LaserBeam"]
+stream = ExtResource( 15 )
+volume_db = -15.0
+
+[node name="EnemyDetector" type="Area2D" parent="."]
+position = Vector2( 0, 5.5354 )
+collision_mask = 268
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyDetector"]
+position = Vector2( 0, -0.4375 )
+shape = SubResource( 10 )
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -12.5
+margin_top = -25.0339
+margin_right = 12.5
+margin_bottom = -20.0339
+custom_styles/fg = SubResource( 11 )
+custom_styles/bg = SubResource( 12 )
+max_value = 25.0
+value = 25.0
+percent_visible = false
+
+[node name="InvisibilityMeter" type="Sprite" parent="."]
+visible = false
+position = Vector2( 0, -29.6263 )
+scale = Vector2( 0.0393484, 0.0393484 )
+texture = ExtResource( 10 )
+
+[node name="RightDashDetector" type="Area2D" parent="."]
+position = Vector2( 0, 4.8288 )
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightDashDetector"]
+position = Vector2( 77.7359, 0 )
+shape = SubResource( 13 )
+
+[node name="LeftDashDetector" type="Area2D" parent="."]
+position = Vector2( 0, 18.2814 )
+collision_mask = 2
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="LeftDashDetector"]
+position = Vector2( -77.2932, -13.5462 )
+shape = SubResource( 13 )
+
+[node name="Light2D" parent="." instance=ExtResource( 8 )]
+
+[node name="Sword" type="StaticBody2D" parent="."]
+visible = false
+position = Vector2( -1.41581, -1.43907 )
+collision_layer = 128
+collision_mask = 12
+
+[node name="Sprite" type="Sprite" parent="Sword"]
+visible = false
+position = Vector2( 16.5286, -11.7663 )
+rotation = -0.726675
+scale = Vector2( 1.4, 1.4 )
+texture = ExtResource( 11 )
+vframes = 3
+
+[node name="Sword" type="Area2D" parent="Sword"]
+collision_layer = 128
+collision_mask = 4
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sword/Sword"]
+position = Vector2( -8.16594, 3.17432 )
+scale = Vector2( 1.36238, 1.36238 )
+polygon = PoolVector2Array( 32.6018, -26.9652, 41.0429, -11.9639, 40.9511, 6.98277, 32.9688, 21.9382, 14.4533, 5.6799, 15.0956, -10.973 )
+disabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sword"]
+anims/RESET = SubResource( 17 )
+anims/Swing = SubResource( 18 )
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sword"]
+position = Vector2( -8.16594, 3.17432 )
+scale = Vector2( 1.36238, 1.36238 )
+polygon = PoolVector2Array( 32.4183, -25.8642, 40.0336, -11.8721, 40.0336, 6.89102, 32.6476, 20.2867, 15.1874, 5.31289, 15.9214, -10.6977 )
+disabled = true
+
+[node name="CompanionTargetPosition" type="Node2D" parent="."]
+position = Vector2( 0, -46.875 )
+
+[node name="GameMusicPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 13 )
+volume_db = -12.632
+autoplay = true
+
+[node name="SwordSoundEffect" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 14 )
+volume_db = -15.0
+
+[node name="TeleportationParticles" type="Particles2D" parent="."]
+material = SubResource( 3 )
+scale = Vector2( 0.3, 0.3 )
+emitting = false
+lifetime = 0.3
+one_shot = true
+speed_scale = 3.5
+local_coords = false
+process_material = SubResource( 6 )
+texture = ExtResource( 5 )
+
+[node name="CameraAnimationPlayer" type="AnimationPlayer" parent="."]
+anims/RESET = SubResource( 27 )
+anims/ScreenShake = SubResource( 26 )
+
+[node name="EnemyHitSoundEffect" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 1 )
+volume_db = 15.241
+
+[node name="TeleportationSoundEffect" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 12 )
+
+[node name="InvisibilityAnimationPlayer" type="AnimationPlayer" parent="."]
+anims/Invisibility = SubResource( 29 )
+
+[node name="StuckDetector" type="Area2D" parent="."]
+position = Vector2( 0, 5.89922 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StuckDetector"]
+shape = SubResource( 30 )
+
+[node name="BossMusicPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 16 )
+volume_db = 2.476
+
+[connection signal="area_entered" from="LaserBeam/End/LaserEnd" to="LaserBeam" method="_on_LaserEnd_area_entered"]
+[connection signal="area_entered" from="EnemyDetector" to="." method="_on_EnemyDetector_area_entered"]
+[connection signal="area_exited" from="EnemyDetector" to="." method="_on_EnemyDetector_area_exited"]
+[connection signal="body_entered" from="StuckDetector" to="." method="_on_StuckDetector_body_entered"]

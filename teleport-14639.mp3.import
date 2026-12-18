@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/teleport-14639.mp3-2ce6899d203249d0f694d819d5851dff.mp3str"
+
+[deps]
+
+source_file="res://teleport-14639.mp3"
+dest_files=[ "res://.import/teleport-14639.mp3-2ce6899d203249d0f694d819d5851dff.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

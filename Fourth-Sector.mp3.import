@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Fourth-Sector.mp3-d0bfd2e4d3e5718eee78913fe8a7fd6d.mp3str"
+
+[deps]
+
+source_file="res://Fourth-Sector.mp3"
+dest_files=[ "res://.import/Fourth-Sector.mp3-d0bfd2e4d3e5718eee78913fe8a7fd6d.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

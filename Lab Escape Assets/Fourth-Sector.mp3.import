@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Fourth-Sector.mp3-c153ab1c744e7f6901100a6ec507f595.mp3str"
+
+[deps]
+
+source_file="res://Lab Escape Assets/Fourth-Sector.mp3"
+dest_files=[ "res://.import/Fourth-Sector.mp3-c153ab1c744e7f6901100a6ec507f595.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0
