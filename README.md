@@ -1,6 +1,6 @@
 # Lab Escape
 
-Lab Escape is a sci-fi platformer developed with Godot, where the player navigates a research facility, overcoming obstacles and fighting enemies/bosses to escape the lab.
+Lab Escape is a sci-fi platformer developed with Godot 3 in 2022/2023, where the player navigates a research facility, overcoming obstacles and fighting enemies/bosses to escape the lab.
 
 ## Screenshots
 <img width="50%" alt="Level screenshot" src="https://github.com/user-attachments/assets/1782b7cb-4325-4767-9039-6e8eef616c11" />
