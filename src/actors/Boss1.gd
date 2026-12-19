@@ -9,7 +9,6 @@ func _ready() -> void:
 	var _player_died_signal = Common.connect("player_died", self, "reset_values")
 
 
-
 func _process(_delta: float) -> void:
 	$Close.look_at(Common.player_position)
 	$Open.look_at(Common.player_position)
@@ -31,7 +30,6 @@ func add_enemy() -> void:
 	yield(timer, "timeout")
 	timer.queue_free()
 	can_add_enemy = true
-	
 
 
 func _on_OpenDamageAreaBoss1_area_entered(area: Area2D) -> void:
