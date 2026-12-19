@@ -3,6 +3,9 @@
 Lab Escape is a sci-fi platformer developed with Godot, where the player navigates a research facility, overcoming obstacles and fighting enemies/bosses to escape the lab.
 
 ## Screenshots
+<img width="50%" alt="Level screenshot" src="https://github.com/user-attachments/assets/1782b7cb-4325-4767-9039-6e8eef616c11" />
+<img width="50%" alt="Boss fight screenshot" src="https://github.com/user-attachments/assets/ae744c4b-be6d-4daf-9eb3-2659dd3cdf7a" />
+
 
 ## Mechanics
 
