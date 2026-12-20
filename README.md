@@ -1,5 +1,7 @@
 # Lab Escape
 
+View on [itch.io](https://iacoposchianchi.itch.io/lab-escape)
+
 Lab Escape is a sci-fi platformer developed with Godot 3 in 2022/2023, where the player navigates a research facility, overcoming obstacles and fighting enemies/bosses to escape the lab.
 
 ## Screenshots
