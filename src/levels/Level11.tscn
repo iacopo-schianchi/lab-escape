@@ -978,6 +978,9 @@ texture = ExtResource( 47 )
 [node name="LabDoor" parent="." instance=ExtResource( 45 )]
 position = Vector2( 5136, 96 )
 
+[node name="EndDetector" parent="LabDoor" index="6"]
+next_scene_path = "res://src/levels/FinalBossLevel.tscn"
+
 [node name="OneWayTileMap" type="TileMap" parent="."]
 tile_set = SubResource( 45 )
 cell_size = Vector2( 32, 32 )
@@ -1560,4 +1563,5 @@ message = "Fine... don't listen to me! You never do!"
 position = Vector2( 4528, 104 )
 message = "We almost made it out!"
 
+[editable path="LabDoor"]
 [editable path="Player"]

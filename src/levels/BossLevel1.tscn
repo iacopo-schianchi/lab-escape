@@ -877,7 +877,7 @@ tracks/1/keys = {
 length = 1.4
 loop = true
 
-[sub_resource type="Environment" id=57]
+[sub_resource type="Environment" id=102]
 background_mode = 4
 background_color = Color( 0.278431, 0.278431, 0.278431, 1 )
 glow_enabled = true
@@ -917,9 +917,6 @@ margin_bottom = 9680.0
 rect_scale = Vector2( 0.1, 0.1 )
 texture = ExtResource( 41 )
 stretch_mode = 2
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="SignalDoor" parent="." instance=ExtResource( 38 )]
 position = Vector2( 2034.38, 865 )
@@ -1112,7 +1109,7 @@ position = Vector2( -672, -32 )
 position = Vector2( -640, -32 )
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource( 57 )
+environment = SubResource( 102 )
 
 [node name="RobotCompanion" parent="." instance=ExtResource( 42 )]
 position = Vector2( 92, 469 )
